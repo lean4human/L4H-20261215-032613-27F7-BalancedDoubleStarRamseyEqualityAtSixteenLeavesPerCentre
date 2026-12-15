@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032613-27F7-BalancedDoubleStarRamseyEqualityAtSixteenLeavesPerCentre",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9da3fe1eb2fbeb106151db85661e67890f5157ba607266a9a35a29d6ac2905cf",
+      "source": {
+        "revision": "6b410692e631dd4e246cc46276138c9aea471873",
+        "path": "README.md",
+        "sha256": "695d18a302e158b3599a9392f95b06441c77807af5169a01d23df7f2bda7daa2",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, with sixteen leaves at each centre",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed this case in their classification question. The Trureturing team supplies the fourteen-vertex colouring and proves the blow-up theorem whose spanning-order specialization decides the sixteen-leaf case.\nAmir Khamseh 与 Mohammad Hassan Safareh 在分类问题中提出本情形。Trureturing 团队给出十四顶点染色并证明膨胀定理，其树阶推论判定每侧十六叶的情形。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(16,16))=34$. Equivalently, does every three-colouring of the edges of $K_{34}$ contain a copy of $D(16,16)$ whose edges all avoid some one of the three colours? Prove the assertion or give a counterexample colouring.",
+          "title": "Ramsey equality for the balanced double star with sixteen leaves per centre",
+          "value": "This decides whether the order of the balanced double star with sixteen leaves per centre already guarantees a colour-avoiding copy in every three-colouring."
+        },
+        "zh": {
+          "statement": "判定 $R^3_2(D(16,16))=34$ 是否成立。等价地，完全图 $K_{34}$ 的每一种三色边染色是否都含有一个 $D(16,16)$ 副本，使该副本的所有边共同避开三种颜色中的某一种？请证明这一命题或给出反例染色。",
+          "title": "每侧十六叶的平衡双星避色拉姆齐数是否等于树阶",
+          "value": "本题确定每侧十六叶时，与双星同阶的完全图是否已能在任意三色边染色中保证一个避色副本。"
+        }
+      }
+    }
+  }
 }
