@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Decide whether $R^3_2(D(16,16))=34$.",
+      "id": "fixed-ramsey-equality",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 34) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 16 ⊕ Fin 16)) ≃ Fin 34),\n      ∀ u v, isDoubleStarEdge u v → ((χ.labelGraph omitted)ᶜ).Adj (copy u) (copy v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a three-colouring, each edge is assigned one of three available colours, and some colours may go unused.",
+      "id": "all-three-colourings",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 34) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The balanced double star $D(16,16)$ has two adjacent centres and sixteen distinct pendant leaves at each centre.",
+      "id": "tree-vertices",
+      "lean_fragment": "let isDoubleStarEdge : (Bool ⊕ (Fin 16 ⊕ Fin 16)) → (Bool ⊕ (Fin 16 ⊕ Fin 16)) → Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres and sixteen distinct pendant leaves at each centre",
+      "id": "tree-adjacency",
+      "lean_fragment": "match u, v with\n      | .inl b, .inl d => b ≠ d\n      | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n      | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n      | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an ordinary subgraph and may be non-induced.",
+      "id": "ordinary-spanning-copy",
+      "lean_fragment": "(copy : (Bool ⊕ (Fin 16 ⊕ Fin 16)) ≃ Fin 34),\n      ∀ u v, isDoubleStarEdge u v → ((χ.labelGraph omitted)ᶜ).Adj (copy u) (copy v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges all avoid some one of the three colours",
+      "id": "one-common-omitted-colour",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 16 ⊕ Fin 16)) ≃ Fin 34),\n      ∀ u v, isDoubleStarEdge u v → ((χ.labelGraph omitted)ᶜ).Adj (copy u) (copy v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contain a copy of $D(16,16)$ whose edges all avoid some one of the three colours?",
+      "id": "edge-preservation",
+      "lean_fragment": "∀ u v, isDoubleStarEdge u v → ((χ.labelGraph omitted)ᶜ).Adj (copy u) (copy v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aabaf7a4b5037fa583c5398ec9d77a0cf4fae025",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether every three-colouring of the complete graph on thirty-four vertices contains this tree with all its edges avoiding a common colour. The team's colouring at that order refutes the equality, and its colouring on thirty-five vertices gives a lower bound of thirty-six.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the classification question that includes this case. The Trureturing team supplied the fourteen-vertex colouring and proved the blow-up theorem used to settle it.",
+      "motivation": "Khamseh and Safareh ask when a complete graph with as many vertices as a balanced double star already forces a copy that omits a colour. This case has sixteen leaves at each of the two centres.",
+      "statement": "Decide whether $R^3_2(D(16,16))=34$. Equivalently, does every three-colouring of the edges of $K_{34}$ contain a copy of $D(16,16)$ whose edges all avoid some one of the three colours? Prove the assertion or give a counterexample colouring.",
+      "title": "Ramsey equality for the balanced double star with sixteen leaves per centre"
+    },
+    "zh": {
+      "contribution": "冻结命题询问，三十四顶点完全图的每种三色边染色中，是否都能找到这棵双星，使它的所有树边共同避开一种颜色。团队给出的三十四阶染色否定了等号，三十五阶染色又把下界提高到三十六。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 提出的分类问题包含这一情形。Trureturing 团队给出十四顶点染色，并证明了用来解决本条的膨胀定理。",
+      "motivation": "Amir Khamseh 与 Mohammad Hassan Safareh 问，哪些平衡双星在与树同阶的完全图上，任意三色边染色都能保证一份避色副本。本条取两个中心各有十六片叶子的情形。",
+      "statement": "判定 $R^3_2(D(16,16))=34$ 是否成立。等价地，完全图 $K_{34}$ 的每一种三色边染色是否都含有一个 $D(16,16)$ 副本，使该副本的所有边共同避开三种颜色中的某一种？请证明这一命题或给出反例染色。",
+      "title": "每侧十六叶的平衡双星避色拉姆齐数是否等于树阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032613-27F7-BalancedDoubleStarRamseyEqualityAtSixteenLeavesPerCentre",
+  "review_scope": {
+    "boundary_cases": "K_33 缺少所需的第 34 个顶点。K_34 上任一普通副本恰好覆盖宿主的全部顶点。K_35 的普通副本可留一个顶点在外，此时用到顶点嵌入。允许常值染色及恰好用两色的染色。",
+    "correspondence": {
+      "conclusion": "登记题面询问 $R^3_2(D(16,16))=34$。冻结命题表达等号成立所需的性质，即每个 K_34 三色染色都有一个共享同一缺色的普通双星副本。证明该命题或给出其反例分别回答等号问题的两种结果。",
+      "correspondence": "在 sourceRevision aabaf7a4b5037fa583c5398ec9d77a0cf4fae025 上，README 第 5 行和第 28 行分别给出英文与中文的等号问题及同阶染色改写。第 13 行及保存的中英假设给出双星、颜色、副本与树阶下界。Target 第 4 至 10 行定义树，第 11 至 13 行先全称量化染色，再为该染色选取一个缺色与一个顶点双射作为见证，逐树边检查该颜色图的补图邻接。README 第 9、19、32 行定位第 7 页第 9 节 Problem 9.1 第二句的十六叶特例。",
+      "definitions": "Definition 1.1 将 $R^t_{t-1}(G)$ 定义为最小阶 n，使完全图 K_n 的每个 t 色边染色都含有一份至少缺一种颜色的普通 G 副本。每条边有一个颜色标签，允许某种标签完全不用。D(a,b) 由一条中心边以及两端各 a、b 条悬挂边组成。D(16,16) 有 34 个顶点和 33 条边。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "取 t=3、a=b=16。宿主是无环无向完全图。副本要求顶点互异，允许取非诱导子图。染色是所有无向边到三色标签集的任意函数。",
+      "reviewer": "site-review-Kuyb3rRPMVyaSMPa_li3nBAn0IwcL9q4yAigMq9hc2o",
+      "scope": "原题席位是 Problem 9.1 第二句中 a=16 这一项。首句另问最小严格超额参数。第 8 页 Problem 9.2 另问极限、线性超额和其他参数区间。论文 Theorem 1.3 的严格超额结论适用于 a∈{10,15} 或 a≥28。此处的否证由 Trureturing 的同阶坏染色给出，其三十五阶坏染色还能推出 $R^3_2(D(16,16))≥36$。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t − 1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026-12-11，第 7 页第 9 节 Problem 9.1 第二句。还原 PDF 数学排版后的原句为 “Decide whether $R^3_2(D(a,a)) = 2a + 2$ in the remaining balanced cases $2 \\le a \\le 9$ and $a \\in \\{11,\\ldots,27\\} \\setminus \\{15\\}$.” 本条取第二段范围内的 a=16，故 2a+2=34。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "冻结命题导入 Mathlib，使用 Bool、Fin、不交和、有限双射、SimpleGraph.TopEdgeLabeling、颜色子图和简单图补图。与 Ramsey 等号的桥接使用 Definition 1.1、有限性、顶点数下界及同有限基数下的单射与双射等价。反例使用 Trureturing 固定版本的膨胀定理，其构造依赖十四顶点显式染色的逐色两步证书。",
+    "domains": "Lean 用 Fin 34 表示宿主顶点，Fin 3 表示三种颜色，Bool ⊕ (Fin 16 ⊕ Fin 16) 表示两个中心和两组带不同标签的叶顶点。Bool.false 与 Bool.true 分别连接左组与右组。",
+    "nonvacuity": "K_34 有 561 条无向边，存在常值染色，也存在使用全部三种颜色的染色。可将 false、true 对应到 0、1，将两组叶的第 i 项分别对应到 2+i、18+i，构成顶点双射。常值染色取一个未用颜色时，这个双射给出见证。上游构造提供实际的反例染色，说明普遍断言需要检查全部允许的染色。",
+    "preparer": "site-publication-aabaf7a4b5037fa583c5398ec9d77a0cf4fae025",
+    "reviewer": "site-review-Kuyb3rRPMVyaSMPa_li3nBAn0IwcL9q4yAigMq9hc2o",
+    "source_sha256": "521e93451ab1a332c86afc9cc77b5b3759a313bfdf1c1bd508f6817f1605f789",
+    "target_digest": "9da3fe1eb2fbeb106151db85661e67890f5157ba607266a9a35a29d6ac2905cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, with sixteen leaves at each centre",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed this case in their classification question. The Trureturing team supplies the fourteen-vertex colouring and proves the blow-up theorem whose spanning-order specialization decides the sixteen-leaf case.\nAmir Khamseh 与 Mohammad Hassan Safareh 在分类问题中提出本情形。Trureturing 团队给出十四顶点染色并证明膨胀定理，其树阶推论判定每侧十六叶的情形。",
+    "revision": "aabaf7a4b5037fa583c5398ec9d77a0cf4fae025",
+    "sha256": "521e93451ab1a332c86afc9cc77b5b3759a313bfdf1c1bd508f6817f1605f789"
+  },
+  "source_digest": "521e93451ab1a332c86afc9cc77b5b3759a313bfdf1c1bd508f6817f1605f789",
+  "sources": {
+    "README.md": {
+      "sha256": "521e93451ab1a332c86afc9cc77b5b3759a313bfdf1c1bd508f6817f1605f789"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isDoubleStarEdge : (Bool ⊕ (Fin 16 ⊕ Fin 16)) → (Bool ⊕ (Fin 16 ⊕ Fin 16)) → Prop :=\n    fun u v =>\n      match u, v with\n      | .inl b, .inl d => b ≠ d\n      | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n      | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n      | .inr _, .inr _ => False\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 34) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 16 ⊕ Fin 16)) ≃ Fin 34),\n      ∀ u v, isDoubleStarEdge u v → ((χ.labelGraph omitted)ᶜ).Adj (copy u) (copy v)\n",
+    "state": "preparing",
+    "target_digest": "9da3fe1eb2fbeb106151db85661e67890f5157ba607266a9a35a29d6ac2905cf"
+  },
+  "target_id": "proposition"
+}
